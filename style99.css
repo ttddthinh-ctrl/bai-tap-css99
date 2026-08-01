@@ -1,0 +1,116 @@
+/* ==========================================================================
+   4. CHẾ ĐỘ XEM DI ĐỘNG (MOBILE FIRST)
+   ========================================================================== */
+
+/* Sử dụng lưới một cột với khoảng cách 10px giữa các hàng và cột */
+.grid-container, 
+main, 
+.gallery { /* Thay bằng selector tương ứng với container chứa ảnh/nội dung của bạn */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+/* Đảm bảo hình ảnh hiển thị đẹp mắt mặc định */
+img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+
+/* ==========================================================================
+   5. CHẾ ĐỘ XEM MÁY TÍNH BẢNG (TABLET VIEW - 772px)
+   ========================================================================== */
+
+@media screen and (min-width: 772px) {
+  /* a. Sử dụng lưới hai cột */
+  .grid-container, 
+  main, 
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* b. Đặt bán kính đường viền trên các hình để tạo hình tròn */
+  img {
+    border-radius: 50%;
+  }
+
+  /* c. Đặt con số cuối cùng (phần tử con cuối) để chiếm cả hai cột */
+  .grid-container > *:last-child,
+  main > *:last-child,
+  .gallery > *:last-child {
+    grid-column: span 2;
+  }
+}
+
+
+/* ==========================================================================
+   6. CHẾ ĐỘ XEM MÀN HÌNH LỚN (DESKTOP VIEW - 992px)
+   ========================================================================== */
+
+@media screen and (min-width: 992px) {
+  /* a. Đặt mỗi con số thứ ba (mỗi phần tử thứ 3: 3rd-child) chiếm cả hai cột */
+  .grid-container > *:nth-child(3n),
+  main > *:nth-child(3n),
+  .gallery > *:nth-child(3n) {
+    grid-column: span 2;
+  }
+
+  /* Reset lại phần tử cuối cùng nếu nó không thuộc bội số của 3 */
+  .grid-container > *:last-child,
+  main > *:last-child,
+  .gallery > *:last-child {
+    grid-column: auto;
+  }
+
+  /* b. Xóa bán kính đường viền khỏi tất cả các hình (Lưu ý: Không dùng max-width) */
+  img {
+    border-radius: 0;
+  }
+}
+
+
+/* ==========================================================================
+   7. TRUY VẤN PHƯƠNG TIỆN GIẢM CHUYỂN ĐỘNG (PREFERS-REDUCED-MOTION)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* a. Xóa hành vi cuộn mượt (smooth scroll) */
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  /* Tắt tất cả các hiệu ứng chuyển động & transition */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   8. TRUY VẤN PHƯƠNG TIỆN CHO MÀU TỐI (DARK MODE)
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  /* a. Thay đổi màu nền của các hình thành màu tối */
+  img, 
+  figure, 
+  .card {
+    background-color: #1a1a1a;
+    
+    /* c. Thay đổi màu viền của các hình thành màu đen */
+    border: 2px solid #000000;
+  }
+
+  /* b. Thay đổi màu phông chữ của các hình thành màu nhạt hơn (màu vàng) */
+  figcaption, 
+  figure p, 
+  .card p, 
+  .card caption {
+    color: #ffeb3b; /* Màu vàng sáng */
+  }
+}
